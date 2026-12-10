@@ -1,0 +1,9 @@
+This repository is an unofficial build configuration for Moonlight Android.
+Moonlight Android is Copyright its respective contributors and is licensed under
+the GNU General Public License, version 3. The upstream license and notices
+remain applicable to the upstream source and any derived binaries.
+
+Upstream source: https://github.com/moonlight-stream/moonlight-android
+License text: https://github.com/moonlight-stream/moonlight-android/blob/master/LICENSE.txt
+
+This repository does not claim ownership of Moonlight Android.
