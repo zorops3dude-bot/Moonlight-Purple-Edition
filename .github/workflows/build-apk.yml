@@ -6,7 +6,8 @@ on:
     branches: [ main ]
     paths:
       - '.github/workflows/build-apk.yml'
-      - 'README.md'\n      - 'patches/**'
+      - 'README.md'
+      - 'patches/**'
 
 permissions:
   contents: read
