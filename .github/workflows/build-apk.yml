@@ -6,7 +6,7 @@ on:
     branches: [ main ]
     paths:
       - '.github/workflows/build-apk.yml'
-      - 'README.md'
+      - 'README.md'\n      - 'patches/**'
 
 permissions:
   contents: read
@@ -28,6 +28,9 @@ jobs:
           ref: master
           path: moonlight-src
           submodules: recursive
+
+      - name: Apply Purple Edition customizations
+        run: python3 patches/apply-customizations.py
 
       - name: Record upstream revision
         working-directory: moonlight-src
