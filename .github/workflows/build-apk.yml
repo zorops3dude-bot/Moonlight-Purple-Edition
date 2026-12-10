@@ -64,7 +64,18 @@ jobs:
         working-directory: moonlight-src
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app:assembleNonRootDebug
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt $attempt/3"
+            if ./gradlew --no-daemon --refresh-dependencies :app:assembleNonRootDebug; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Build failed; waiting 30 seconds before retrying (dependency servers may be rate-limiting)."
+              sleep 30
+            fi
+          done
+          echo "Gradle build failed after 3 attempts."
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
