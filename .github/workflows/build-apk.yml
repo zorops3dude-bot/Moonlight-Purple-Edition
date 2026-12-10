@@ -1,0 +1,65 @@
+name: Build Moonlight Purple Edition
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-apk.yml'
+      - 'README.md'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out project configuration
+        uses: actions/checkout@v4
+
+      - name: Check out upstream Moonlight Android
+        uses: actions/checkout@v4
+        with:
+          repository: moonlight-stream/moonlight-android
+          ref: master
+          path: moonlight-src
+          submodules: recursive
+
+      - name: Record upstream revision
+        working-directory: moonlight-src
+        run: |
+          echo "Upstream Moonlight commit: $(git rev-parse HEAD)" | tee ../UPSTREAM-COMMIT.txt
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android NDK
+        run: sdkmanager "ndk;29.0.14206865" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Build unofficial non-root APK
+        working-directory: moonlight-src
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleNonRootRelease
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Moonlight-Purple-Edition-debug-apk
+          path: moonlight-src/app/build/outputs/apk/nonRoot/release/*.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload upstream revision
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-source-revision
+          path: UPSTREAM-COMMIT.txt
+          retention-days: 14
