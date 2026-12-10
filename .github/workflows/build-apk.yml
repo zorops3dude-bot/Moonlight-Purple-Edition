@@ -41,19 +41,19 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install Android NDK
-        run: sdkmanager "ndk;29.0.14206865" "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager "ndk;29.0.14206865" "platforms;android-37"
 
       - name: Build unofficial non-root APK
         working-directory: moonlight-src
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app:assembleNonRootRelease
+          ./gradlew --no-daemon :app:assembleNonRootDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Moonlight-Purple-Edition-debug-apk
-          path: moonlight-src/app/build/outputs/apk/nonRoot/release/*.apk
+          name: Moonlight-Purple-Edition-APK
+          path: moonlight-src/app/build/outputs/apk/nonRoot/debug/*.apk
           if-no-files-found: error
           retention-days: 14
 
